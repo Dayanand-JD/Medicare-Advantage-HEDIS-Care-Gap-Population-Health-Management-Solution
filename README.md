@@ -29,7 +29,7 @@ A regional Medicare Advantage (MA) plan holds a **3.5-Star CMS Rating**, falling
 | **Relational ER Diagram** | 8-table SQL Server schema with PK/FK relationships, performance indexes, and SDOH enrichment joins (`.dbml` + `.png`) | [`01_BA_Documentation/ER_Diagram_PHM_Schema.png`](01_BA_Documentation/ER_Diagram_PHM_Schema.png) |
 | **UAT Test Suite & Sign-Off Tracker** | 18 test cases (`TC-01`–`TC-18`) mapped 1-to-1 to `FR-01`–`FR-10` with dynamic pass-rate scorecards & chart | [`01_BA_Documentation/UAT_Test_Cases_HEDIS.xlsx`](01_BA_Documentation/UAT_Test_Cases_HEDIS.xlsx) |
 | **T-SQL Schema & HEDIS Engine** | DDL, dynamic config (`dbo.phm_config`), HEDIS GSD & CBP views, SDOH scoring, and master PHM reporting view | [`02_SQL_Server_Scripts/`](02_SQL_Server_Scripts/) |
-| **Power BI Dashboard Kit & DAX** | Complete DAX measures, 500-member synthetic dataset matching `vw_PHM_Member_Summary`, and 3 dashboard layouts | [`03_PowerBI_Dashboard/PowerBI_Build_Guide_and_DAX.md`](03_PowerBI_Dashboard/PowerBI_Build_Guide_and_DAX.md) |
+| **Power BI Dashboard ** | Open PowerBI dashboard and load sample_vw_PHM_Member_Summary, 500-member synthetic dataset. rename it to `vw_PHM_Member_Summary`. 3 page dashboard layouts | [`03_PowerBI_Dashboard/PHM_HEDIS_Dashboard.pbix`](03_PowerBI_Dashboard/PHM_HEDIS_Dashboard.pbix) |
 
 ---
 
@@ -87,6 +87,8 @@ medicare-advantage-hedis-phm-dashboard/
 │   └── 05_phm_risk_and_outreach_view.sql
 ├── 03_PowerBI_Dashboard/
 │   ├── PowerBI_Build_Guide_and_DAX.md
+|   ├── PHM_HEDIS_Dashboard.pbix
+|   ├── PHM_Healthcare_Teal_Theme.json
 │   ├── sample_vw_PHM_Member_Summary.csv
 │   └── screenshots/
 │       ├── page1_executive_stars.png
@@ -103,8 +105,7 @@ medicare-advantage-hedis-phm-dashboard/
 2. **Initialize Database:** Run `02_SQL_Server_Scripts/01_schema_ddl.sql` in **SQL Server Management Studio (SSMS)**.
 3. **Import CSVs (in FK order):** Load `providers.csv`, `patients.csv`, `encounters.csv`, `conditions.csv`, `observations.csv`, and `medications.csv` into `MedicareAdvantage_PHM`.
 4. **Build Analytics & Views:** Execute scripts `02_hedis_gsd_care_gaps.sql`, `03_hedis_cbp_care_gaps.sql`, `04_sdoh_enrichment.sql`, and `05_phm_risk_and_outreach_view.sql` sequentially.
-5. **Build & Save Power BI Dashboard:** Follow `03_PowerBI_Dashboard/PowerBI_Build_Guide_and_DAX.md` (connecting to `dbo.vw_PHM_Member_Summary` or `sample_vw_PHM_Member_Summary.csv`) and save as `PHM_HEDIS_Dashboard.pbix`.
-
+5. **Build & Save Power BI Dashboard:** Open PHM_HEDIS_Dashboard.pbix in PowerBI (connecting to `dbo.vw_PHM_Member_Summary` or `sample_vw_PHM_Member_Summary.csv`)
 ---
 
 ## Author
